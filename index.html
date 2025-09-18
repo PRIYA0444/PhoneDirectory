@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+   <head>
+      <meta charset="UTF-8">
+      <title>Search</title>
+      <style>
+         * {
+            box-sizing: border-box;
+         }
+         html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+         }
+         body {
+            display: flex;
+            flex-direction: column;
+            background-color: rgba(254, 255, 249, 0.877);
+            font-family: sans-serif;
+         }
+
+         header {
+            background: #1f1e1e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+         }
+
+         main {
+            flex: 1; /* take up remaining space */
+            padding: 20px;
+         }
+
+         footer {
+            background: #160f0f;
+            color: white;
+            padding: 20px;
+            text-align: center;
+         }
+
+         table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+         }
+
+         thead {
+            display: none;
+         }
+
+         table {
+            width: 100%;
+            background-color: rgb(238, 217, 126);
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+         }
+      </style>
+   </head>
+   <body>
+      <header><h1>Phone Directory</h1></header>
+      <main>
+         <input type="text" id="Search" placeholder="Enter any keyword">
+         <button onclick="Search()">Search</button>
+
+         <!-- results will appear here -->
+         <table id="results">
+            <thead>
+               <tr>
+                  <th>Name</th>
+                  <th>PhoneNo.</th>
+                  <th>City</th>
+               </tr>
+            </thead>
+            <tbody></tbody>
+         </table>
+      </main>
+      <footer>Copyright @ PhoneDirectory</footer>
+
+      <script>
+         let contacts = []; // will hold JSON array
+
+         // Load JSON
+         fetch("data/contact.json")
+           .then(response => response.json())
+           .then(data => {
+             contacts = data;
+           })
+           .catch(err => {
+             console.log("Error..!!!", err);
+           });
+
+         // Search function
+         function Search() {
+           let input = document.querySelector("#Search").value.toLowerCase();
+           let results = document.querySelector("tbody");
+           let tableH = document.querySelector("table thead");
+
+           results.innerHTML = ""; // clear old results
+           tableH.style.display = "none"; // hide initially
+
+           let found = false;
+
+           contacts.forEach(record => {
+             if (
+               (record.Name && record.Name.toLowerCase().includes(input)) ||
+               (record.PhoneNo && record.PhoneNo.toLowerCase().includes(input)) ||
+               (record.Country && record.Country.toLowerCase().includes(input))
+             ) {
+               let row = document.createElement("tr");
+               tableH.style.display = "table-header-group";
+               row.innerHTML = `
+                  <td>${record.Name}</td>
+                  <td>${record.PhoneNo}</td>
+                  <td>${record.Country}</td>
+               `;
+               results.appendChild(row);
+               found = true;
+             }
+           });
+
+           if (!found) {
+             let row = document.createElement("tr");
+             row.innerHTML = `<td colspan="3" style="text-align:center">No match found</td>`;
+             results.appendChild(row);
+           }
+         }
+      </script>
+   </body>
+</html>

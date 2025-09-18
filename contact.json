@@ -1,0 +1,33 @@
+[
+    {
+      "SerialNo": 1,
+      "Name": "John Doe",
+      "PhoneNo": "+1-202-555-0143",
+      "Country": "USA"
+    },
+    {
+      "SerialNo": 2,
+      "Name": "Alice Smith",
+      "PhoneNo": "+44-20-7946-0958",
+      "Country": "UK"
+    },
+    {
+      "SerialNo": 3,
+      "Name": "Raj Kumar",
+      "PhoneNo": "+91-9876543210",
+      "Country": "India"
+    },
+    {
+      "SerialNo": 4,
+      "Name": "Maria Garcia",
+      "PhoneNo": "+34-600-123-456",
+      "Country": "Spain"
+    },
+    {
+      "SerialNo": 5,
+      "Name": "Kenji Tanaka",
+      "PhoneNo": "+81-90-1234-5678",
+      "Country": "Japan"
+    }
+  ]
+
